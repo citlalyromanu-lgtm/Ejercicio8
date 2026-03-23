@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Categorias - Actualizar</title>
+</head>
+<body>
+<h1>Categorias - Actualizar</h1>
+<a th:href="@{/categorias}">Regresar</a>
+<br><br>
+
+<form th:action="@{/categorias/actualizar}" th:object="${categoria}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nombre:</label><br>
+    <input type="text" th:field="*{nombre}" required><br><br>
+
+    <label>Descripcion:</label><br>
+    <textarea rows="4" cols="40" th:field="*{descripcion}" required></textarea><br><br>
+
+    <button type="submit">Actualizar</button>
+</form>
+</body>
+</html>
